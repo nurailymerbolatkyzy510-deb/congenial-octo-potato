@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ақпаратты енгізу және шығару құрылғылары | CYBER-IT</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: rgba(17, 25, 46, 0.78);
+      --border: rgba(110, 231, 255, 0.22);
+      --cyan: #22d3ee;
+      --purple: #a855f7;
+      --green: #22c55e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.16), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(34, 211, 238, 0.16), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #061018;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .xp-pill {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--cyan), #3b82f6);
+      color: #04101d;
+      border: none;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(168, 85, 247, 0.25));
+      border-color: var(--cyan);
+      color: #ffffff;
+    }
+
+    .panel {
+      display: none;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: rgba(10, 16, 31, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--cyan);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .tag.input {
+      background: rgba(34, 211, 238, 0.16);
+      color: #67e8f9;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    .tag.output {
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+    }
+
+    .game-arena {
+      margin-top: 16px;
+      background: rgba(9, 14, 28, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .device-prompt {
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-align: center;
+      margin: 12px 0 18px;
+      color: var(--cyan);
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      min-height: 24px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .quiz-q {
+      margin-bottom: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(10, 16, 31, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .quiz-q label {
+      display: block;
+      margin-top: 8px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 15, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: #10182d;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #070c18;
+      color: var(--text);
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+
+    #qrcodeBox {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 16px auto;
+      padding: 14px;
+      background: #ffffff;
+      border-radius: 16px;
+      width: fit-content;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">IT</div>
+        <div>
+          <h1>Ақпаратты енгізу және шығару құрылғылары</h1>
+          <p>Интерактивті оқу платформасы • Ұпай: <span id="rankLabel">Бастаушы</span></p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="xp-pill">⚡ XP: <span id="xpCount">0</span></div>
+        <button id="openQrBtn" class="primary">📱 QR-код</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="learn">📘 Теория</button>
+      <button class="tab-btn" data-tab="game">🎮 Ойын</button>
+      <button class="tab-btn" data-tab="quiz">📝 Тест</button>
+      <button class="tab-btn" data-tab="assistant">🤖 Көмекші</button>
+    </nav>
+
+    <section id="learn" class="panel active">
+      <h2>Негізгі құрылғылар</h2>
+      <p class="muted">Компьютерге мәлімет беретін (енгізу) және пайдаланушыға нәтиже көрсететін (шығару) құрылғыларды салыстырыңыз.</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag input">ЕНГІЗУ ҚҰРЫЛҒЫСЫ</span>
+          <h3>⌨️ Пернетақта (Keyboard)</h3>
+          <p class="muted">Мәтінді, сандарды және командаларды компьютерге енгізуге арналған негізгі құрылғы.</p>
+        </div>
+        <div class="card">
+          <span class="tag input">ЕНГІЗУ ҚҰРЫЛҒЫСЫ</span>
+          <h3>🖱️ Тінтуір (Mouse)</h3>
+          <p class="muted">Экрандағы меңзерді басқарып, нысандарды таңдауға және ашуға мүмкіндік береді.</p>
+        </div>
+        <div class="card">
+          <span class="tag input">ЕНГІЗУ ҚҰРЫЛҒЫСЫ</span>
+          <h3>🎙️ Микрофон & Сканер</h3>
+          <p class="muted">Дыбыстық сигналды немесе қағаздағы мәтін/суретті сандық түрге айналдырады.</p>
+        </div>
+        <div class="card">
+          <span class="tag output">ШЫҒАРУ ҚҰРЫЛҒЫСЫ</span>
+          <h3>🖥️ Монитор (Monitor)</h3>
+          <p class="muted">Мәтіндік, графикалық және бейнеақпаратты экранда көрсететін визуалды құрылғы.</p>
+        </div>
+        <div class="card">
+          <span class="tag output">ШЫҒАРУ ҚҰРЫЛҒЫСЫ</span>
+          <h3>🖨️ Принтер (Printer)</h3>
+          <p class="muted">Электрондық құжаттар мен суреттерді қағаз бетіне басып шығарады.</p>
+        </div>
+        <div class="card">
+          <span class="tag output">ШЫҒАРУ ҚҰРЫЛҒЫСЫ</span>
+          <h3>🔊 Колонка / Құлаққап</h3>
+          <p class="muted">Компьютердегі дыбыстық ақпаратты сыртқа немесе құлаққа жеткізеді.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" class="panel">
+      <h2>Жылдам сұрыптау ойыны</h2>
+      <p class="muted">Әр дұрыс жауап үшін +15 XP жинаңыз!</p>
+      <div class="game-arena">
+        <div class="muted" style="text-align:center;">Бұл құрылғы қай топқа жатады?</div>
+        <div id="gameDeviceName" class="device-prompt">⌨️ Пернетақта</div>
+        <div class="choice-row">
+          <button class="primary" onclick="answerGame('input')">⬅️ Енгізу құрылғысы</button>
+          <button onclick="answerGame('output')">➡️ Шығару құрылғысы</button>
+        </div>
+        <div id="gameFeedback" class="feedback"></div>
+      </div>
+    </section>
+
+    <section id="quiz" class="panel">
+      <h2>Білімді тексеру тесті</h2>
+      <div class="quiz-q">
+        <strong>1. Төмендегілердің қайсысы тек ШЫҒАРУ құрылғысы?</strong>
+        <label><input type="radio" name="q1" value="a" /> Сканер</label>
+        <label><input type="radio" name="q1" value="b" /> Принтер</label>
+        <label><input type="radio" name="q1" value="c" /> Веб-камера</label>
+      </div>
+      <div class="quiz-q">
+        <strong>2. Қай құрылғы ақпаратты қағаздан компьютерге енгізеді?</strong>
+        <label><input type="radio" name="q2" value="a" /> Сканер</label>
+        <label><input type="radio" name="q2" value="b" /> Проектор</label>
+        <label><input type="radio" name="q2" value="c" /> Монитор</label>
+      </div>
+      <div class="quiz-q">
+        <strong>3. Сенсорлы экран қандай қызмет атқарады?</strong>
+        <label><input type="radio" name="q3" value="a" /> Тек шығару</label>
+        <label><input type="radio" name="q3" value="b" /> Тек енгізу</label>
+        <label><input type="radio" name="q3" value="c" /> Енгізу де, шығару да</label>
+      </div>
+      <button class="primary" onclick="checkQuiz()">Тестті аяқтау</button>
+      <div id="quizResult" class="feedback"></div>
+    </section>
+
+    <section id="assistant" class="panel">
+      <h2>Көмекші</h2>
+      <p class="muted">Енгізу немесе шығару құрылғысының атын жазып сұраңыз (мысалы: <em>принтер, сканер, тышқан, проектор</em>).</p>
+      <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+        <input id="askInput" type="text" placeholder="Сұрағыңызды жазыңыз..." style="flex:1; min-width:220px; padding:11px 14px; border-radius:12px; border:1px solid rgba(148,163,184,0.3); background:#080e1c; color:#fff;" />
+        <button class="primary" onclick="askHelper()">Жауап алу</button>
+      </div>
+      <div id="askAnswer" class="card" style="margin-top:16px;">
+        Сәлем! Қай құрылғы туралы түсіндіргіңіз келеді?
+      </div>
+    </section>
+  </div>
+
+  <div id="qrModal" class="modal-backdrop" onclick="closeQrOutside(event)">
+    <div class="modal">
+      <h3>Сайттың QR-коды</h3>
+      <p class="muted" style="margin-top:6px;">Басқа телефон камерасымен сканерлеп ашыңыз:</p>
+      <input id="qrUrlInput" type="text" value="https://nurailymerbolatkyzy510-deb.github.io/devices-kz/" />
+      <button class="primary" onclick="renderQrCode()">QR-кодты жаңарту</button>
+      <div id="qrcodeBox"></div>
+      <button onclick="closeQrModal()">Жабу</button>
+    </div>
+  </div>
+
+  <script>
+    let xp = 0;
+
+    function addXp(points) {
+      xp += points;
+      document.getElementById("xpCount").textContent = xp;
+      const rankEl = document.getElementById("rankLabel");
+      if (xp >= 90) rankEl.textContent = "Кибер-шебер";
+      else if (xp >= 45) rankEl.textContent = "Зерттеуші";
+      else rankEl.textContent = "Бастаушы";
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const gameItems = [
+      { label: "⌨️ Пернетақта", type: "input" },
+      { label: "🖥️ Монитор", type: "output" },
+      { label: "🖱️ Тінтуір", type: "input" },
+      { label: "🖨️ Принтер", type: "output" },
+      { label: "🎙️ Микрофон", type: "input" },
+      { label: "🔊 Колонка", type: "output" },
+      { label: "📷 Веб-камера", type: "input" },
+      { label: "📽️ Проектор", type: "output" }
+    ];
+    let currentGameIndex = 0;
+
+    function showGameItem() {
+      document.getElementById("gameDeviceName").textContent = gameItems[currentGameIndex].label;
+    }
+
+    function answerGame(choice) {
+      const item = gameItems[currentGameIndex];
+      const fb = document.getElementById("gameFeedback");
+      if (choice === item.type) {
+        addXp(15);
+        fb.style.color = "#4ade80";
+        fb.textContent = `Дұрыс! ${item.label} — ${choice === "input" ? "енгізу" : "шығару"} құрылғысы (+15 XP).`;
+      } else {
+        fb.style.color = "#f87171";
+        fb.textContent = `Қате. ${item.label} — ${item.type === "input" ? "енгізу" : "шығару"} құрылғысы.`;
+      }
+      currentGameIndex = (currentGameIndex + 1) % gameItems.length;
+      showGameItem();
+    }
+
+    function checkQuiz() {
+      const answers = { q1: "b", q2: "a", q3: "c" };
+      let score = 0;
+      Object.keys(answers).forEach((q) => {
+        const selected = document.querySelector(`input[name="${q}"]:checked`);
+        if (selected && selected.value === answers[q]) score++;
+      });
+      const res = document.getElementById("quizResult");
+      const earned = score * 20;
+      addXp(earned);
+      res.style.color = "#67e8f9";
+      res.textContent = `Нәтиже: 3 сұрақтың ${score}-еуі дұрыс! (+${earned} XP)`;
+    }
+
+    function askHelper() {
+      const q = document.getElementById("askInput").value.trim().toLowerCase();
+      const box = document.getElementById("askAnswer");
+      if (!q) {
+        box.textContent = "Алдымен құрылғы атауын немесе сұрақты жазыңыз.";
+        return;
+      }
+      if (q.includes("принтер") || q.includes("монитор") || q.includes("проектор") || q.includes("колонка")) {
+        box.textContent = "Бұл — шығару құрылғысы: ол компьютер өңдеген ақпаратты көруге немесе естуге ыңғайлы түрде көрсетеді.";
+      } else if (q.includes("перне") || q.includes("тынтуір") || q.includes("мышка") || q.includes("сканер") || q.includes("микрофон") || q.includes("камера")) {
+        box.textContent = "Бұл — енгізу құрылғысы: ол сыртқы мәліметті немесе пәрменді компьютерге жібереді.";
+      } else {
+        box.textContent = "Енгізу құрылғылары ақпаратты компьютерге береді (пернетақта, тінтуір, сканер), ал шығару құрылғылары нәтижені көрсетеді (монитор, принтер, колонка).";
+      }
+    }
+
+    const qrModal = document.getElementById("qrModal");
+    const qrInput = document.getElementById("qrUrlInput");
+    const qrBox = document.getElementById("qrcodeBox");
+
+    document.getElementById("openQrBtn").addEventListener("click", () => {
+      if (window.location.protocol.startsWith("http")) {
+        qrInput.value = window.location.href;
+      }
+      qrModal.classList.add("open");
+      renderQrCode();
+    });
+
+    function closeQrModal() {
+      qrModal.classList.remove("open");
+    }
+
+    function closeQrOutside(e) {
+      if (e.target === qrModal) closeQrModal();
+    }
+
+    function renderQrCode() {
+      const url = qrInput.value.trim() || "https://nurailymerbolatkyzy510-deb.github.io/devices-kz/";
+      qrBox.innerHTML = "";
+      new QRCode(qrBox, {
+        text: url,
+        width: 190,
+        height: 190
+      });
+    }
+
+    showGameItem();
+  </script>
+</body>
+</html>
